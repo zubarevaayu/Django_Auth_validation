@@ -1,0 +1,45 @@
+# примеры API-запросов
+
+# получение объявлений
+GET http://127.0.0.1:8000/api/advertisements/
+Content-Type: application/json
+
+###
+# создание объявления
+POST http://127.0.0.1:8000/api/advertisements/
+Content-Type: application/json
+Authorization: Token cf2c4696d88c5b21c7c8e7a9f9b4395461e956ca
+
+{
+  "title": "Отдам цветок",
+  "description": "Бесплатно"
+}
+
+###
+
+# попытка поменять объявление
+PATCH http://127.0.0.1:8000/api/advertisements/7/
+Content-Type: application/json
+Authorization: Token cf2c4696d88c5b21c7c8e7a9f9b4395461e956ca
+
+{
+  "status": "CLOSED"
+}
+
+###
+# фильтрация по создателю
+GET http://127.0.0.1:8000/api/advertisements/?creator=1
+Content-Type: application/json
+
+###
+
+# фильтрация по дате
+GET http://127.0.0.1:8000/api/advertisements/?created_at_before=2025-11-23
+Content-Type: application/json
+
+###
+
+# попытка удалить объявление
+DELETE  http://127.0.0.1:8000/api/advertisements/5/
+Content-Type: application/json
+Authorization: Token cf2c4696d88c5b21c7c8e7a9f9b4395461e956ca
